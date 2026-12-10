@@ -70,6 +70,7 @@
                     <th>Année</th>
                     <th>État</th>
                     <th>Prix</th>
+                    <th>Essai</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -90,6 +91,20 @@
                             </c:choose>
                         </td>
                         <td><fmt:formatNumber value="${v.prix}" type="number" maxFractionDigits="0"/> MAD</td>
+                        <td>
+                            <c:choose>
+                                <c:when test="${not empty sessionScope.utilisateur}">
+                                    <form method="post" action="${pageContext.request.contextPath}/essai" style="display:flex; gap:6px; align-items:center;">
+                                        <input type="hidden" name="vehiculeId" value="${v.id}"/>
+                                        <input type="date" name="dateEssai" required/>
+                                        <button type="submit" style="padding:5px 10px; background:#1e3a5f; color:#fff; border:none; border-radius:4px; cursor:pointer;">Essayer</button>
+                                    </form>
+                                </c:when>
+                                <c:otherwise>
+                                    <a href="${pageContext.request.contextPath}/auth">Connexion requise</a>
+                                </c:otherwise>
+                            </c:choose>
+                        </td>
                     </tr>
                 </c:forEach>
                 </tbody>
