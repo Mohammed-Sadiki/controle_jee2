@@ -12,7 +12,11 @@ Application web J2EE (Servlets, JSP/JSTL/EL, JPA/Hibernate) déployable sur Wild
 ```bash
 ./mvnw clean package
 ```
-Le fichier généré se trouve dans `target/concessionnaire.war`.
+Le fichier généré se trouve dans `target/cc-1.0-SNAPSHOT.war`.
+
+## Comptes de démonstration
+- Client : `client@concession.ma` / `client123`
+- Vendeur : `vendeur@concession.ma` / `vendeur123`
 
 ## Points de contrôle
 - **CP1** : Configuration Maven, `persistence.xml`, `web.xml`

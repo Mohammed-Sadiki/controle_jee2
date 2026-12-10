@@ -71,6 +71,9 @@
                     <th>État</th>
                     <th>Prix</th>
                     <th>Essai</th>
+                    <c:if test="${sessionScope.utilisateur.role == 'VENDEUR'}">
+                        <th>Vente</th>
+                    </c:if>
                 </tr>
                 </thead>
                 <tbody>
@@ -105,10 +108,28 @@
                                 </c:otherwise>
                             </c:choose>
                         </td>
+                        <c:if test="${sessionScope.utilisateur.role == 'VENDEUR'}">
+                            <td>
+                                <form method="post" action="${pageContext.request.contextPath}/vente">
+                                    <input type="hidden" name="vehiculeId" value="${v.id}"/>
+                                    <button type="submit" style="padding:5px 10px; background:#2f855a; color:#fff; border:none; border-radius:4px; cursor:pointer;">Vendre</button>
+                                </form>
+                            </td>
+                        </c:if>
                     </tr>
                 </c:forEach>
                 </tbody>
             </table>
+
+            <c:if test="${sessionScope.utilisateur.role == 'VENDEUR'}">
+                <div style="margin-top:20px; padding:14px; background:#edf2f7; border-radius:6px;">
+                    <form method="post" action="${pageContext.request.contextPath}/vente" style="display:flex; gap:10px; align-items:center;">
+                        <label for="venteId"><strong>Vente par ID :</strong></label>
+                        <input id="venteId" type="number" name="vehiculeId" min="1" required placeholder="ID véhicule" style="padding:6px; width:130px;"/>
+                        <button type="submit" style="padding:6px 12px; background:#2f855a; color:#fff; border:none; border-radius:4px; cursor:pointer;">Enregistrer la vente</button>
+                    </form>
+                </div>
+            </c:if>
         </c:otherwise>
     </c:choose>
 </div>
