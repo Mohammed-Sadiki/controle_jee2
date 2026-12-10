@@ -5,6 +5,10 @@
              version="3.2">
     <persistence-unit name="concessionnairePU" transaction-type="RESOURCE_LOCAL">
         <non-jta-data-source>java:jboss/datasources/ExampleDS</non-jta-data-source>
+        <class>com.example.cc.model.Vehicule</class>
+        <class>com.example.cc.model.Client</class>
+        <class>com.example.cc.model.Essai</class>
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
         <properties>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>
